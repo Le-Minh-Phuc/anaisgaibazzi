@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anaïs Gaibazzi — Artiste peintre</title>
+<meta name="description" content="Anaïs Gaibazzi, artiste peintre : œuvres originales en technique mixte et reproductions d'art. Galerie, shop, actualités et contact.">
+<link rel="icon" href="assets/logo/logo-dark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#E6E6E6;--paper:#F8F7F5;--ink:#1A1A1D;--wine:#4A0E1A;--plum:#7A1F2D;--mute:#5d5a5c;--line:#cfcccc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(38px,6vw,64px)}h2{font-size:clamp(32px,4vw,46px)}h3{font-size:26px}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 26px;border:1px solid var(--wine);background:var(--wine);color:#F8F7F5;font:400 15px Jost,sans-serif;letter-spacing:.04em;cursor:pointer;text-decoration:none;transition:background .25s}
+.btn:hover{background:var(--plum)}.btn.ghost{background:transparent;color:var(--wine)}.btn.ghost:hover{background:var(--wine);color:#F8F7F5}
+:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
+.note{font-size:13px;color:var(--mute);font-style:italic}
+.view{display:none;animation:fade .5s ease}.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.annonce{background:var(--wine);color:#F8F7F5;font-size:14px;text-align:center;padding:9px 16px}
+.annonce a{color:#fff}
+header{position:sticky;top:0;z-index:20;background:rgba(248,247,245,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.hrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:84px}
+.hrow .logo{justify-self:center}.hrow .logo img{height:54px;width:auto}
+.hr{justify-self:end;display:flex;gap:6px}
+nav{display:flex;justify-content:center;gap:clamp(14px,3vw,40px);padding-bottom:6px}
+nav .it{position:relative}
+nav .it>a{display:block;text-decoration:none;font-size:15px;padding:12px 2px;border-bottom:1px solid transparent}
+nav .it>a:hover,nav .it>a.cur{border-color:var(--plum);color:var(--wine)}
+.dd{position:absolute;left:50%;top:100%;transform:translateX(-50%);min-width:230px;background:var(--paper);border:1px solid var(--line);padding:10px 0;display:none;box-shadow:0 18px 40px rgba(0,0,0,.08)}
+nav .it:hover .dd,nav .it:focus-within .dd{display:block}
+.dd a{display:block;padding:10px 20px;text-decoration:none;font-size:15px}.dd a:hover{background:var(--bg);color:var(--wine)}
+.cartbtn{background:none;border:1px solid var(--line);color:var(--ink);min-height:44px;padding:0 14px;font:400 14px Jost;cursor:pointer}
+.burger{display:none;background:none;border:0;color:var(--ink);font-size:26px;min-width:44px;min-height:44px;cursor:pointer;justify-self:start}
+@media(max-width:820px){.burger{display:block}nav{display:none;flex-direction:column;gap:0;padding:0 20px 16px}nav.open{display:flex}.dd{position:static;transform:none;display:block;border:0;box-shadow:none;background:none;padding:0 0 6px 14px}.dd a{padding:8px 0}.hrow{height:70px}.hrow .logo img{height:40px}}
+</style>
+<div class="annonce">Livraison en France métropolitaine · Certificat d'authenticité avec chaque original · <a href="#contact">Commandes sur mesure</a></div>
+<header><div class="wrap">
+ <div class="hrow">
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+  <a class="logo" href="#accueil" aria-label="Accueil"><img src="assets/logo/logo-dark.png" alt="Anaïs Gaibazzi"></a>
+  <div class="hr"><button class="cartbtn" id="cartBtn">Panier (<span id="cartN">0</span>)</button></div>
+ </div>
+ <nav id="nav">
+  <div class="it"><a href="#galerie">Galerie</a><div class="dd" id="ddSeries"></div></div>
+  <div class="it"><a href="#shop">Shop</a><div class="dd"><a href="#shop" data-tab="orig">Originaux</a><a href="#shop" data-tab="repro">Reproductions</a><a href="#contact">Commande sur mesure</a></div></div>
+  <div class="it"><a href="#actualites">Actualités</a></div>
+  <div class="it"><a href="#a-propos">À propos</a><div class="dd"><a href="#a-propos">Biographie</a><a href="#a-propos" data-go="demarche">Démarche</a></div></div>
+  <div class="it"><a href="#contact">Contact</a></div>
+ </nav>
+</div></header>
+
+<main>
+<!-- ACCUEIL -->
+<style>
+.car{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:clamp(20px,5vw,70px);padding:clamp(24px,4vw,50px) clamp(16px,6vw,80px);min-height:min(80svh,720px)}
+.slide .pic{height:min(68svh,620px);display:grid;place-items:center}
+.slide img{max-height:100%;max-width:100%;width:auto;box-shadow:0 30px 50px rgba(26,26,29,.22)}
+.slide .kick{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:21px;color:var(--plum)}
+.slide p{max-width:42ch;color:var(--mute)}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border:1px solid var(--line);background:rgba(248,247,245,.9);font-size:20px;cursor:pointer;z-index:3;color:var(--ink)}
+.arr.l{left:10px}.arr.r{right:10px}
+.dots{display:flex;justify-content:center;gap:10px;padding:14px 0 30px}
+.dots button{width:30px;height:3px;border:0;background:var(--line);cursor:pointer;padding:0}
+.dots button.on{background:var(--wine)}
+.hero{background:var(--paper)}
+@media(max-width:820px){.slide{grid-template-columns:1fr;min-height:0}.slide .pic{height:62vw}}
+.band{padding:clamp(60px,8vw,100px) 0}
+.welcome{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center}
+.welcome .ph{aspect-ratio:4/5;background:var(--wine);display:grid;place-items:center;color:#e9c9cf;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;text-align:center;padding:20px}
+.rowhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.rowhead .ctl{display:flex;gap:8px}.rowhead .ctl button{width:46px;height:46px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:18px}
+.prow{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:26px;padding-bottom:6px}
+.prow::-webkit-scrollbar{display:none}
+.prow .card{flex:0 0 clamp(230px,26vw,300px);scroll-snap-align:start}
+.series-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:30px}
+.scard{position:relative;aspect-ratio:3/4;overflow:hidden;text-decoration:none;color:#F8F7F5;background:#1A1A1D}
+.scard img{width:100%;height:100%;object-fit:cover;transition:transform .8s,opacity .4s;opacity:.85}
+.scard:hover img{transform:scale(1.05);opacity:1}
+.scard span{position:absolute;left:18px;right:18px;bottom:16px;font-family:"Cormorant Garamond",serif;font-size:25px;line-height:1.1;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.scard small{display:block;font:300 13px Jost;opacity:.9}
+.quote{background:var(--wine);color:#F8F7F5;text-align:center}
+.quote blockquote{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(24px,3.2vw,36px);line-height:1.3;max-width:30ch;margin:0 auto}
+.quote cite{display:block;margin-top:18px;font:300 14px Jost;font-style:normal;opacity:.8}
+@media(max-width:820px){.welcome{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-accueil">
+ <div class="hero car">
+  <button class="arr l" id="hp" aria-label="Œuvre précédente">‹</button><button class="arr r" id="hn" aria-label="Œuvre suivante">›</button>
+  <div class="track" id="heroTrack"></div>
+  <div class="dots" id="heroDots"></div>
+ </div>
+ <div class="band"><div class="wrap welcome">
+  <div class="ph">Portrait de l'artiste dans son atelier<br><small style="font-size:14px">photo à fournir</small></div>
+  <div>
+   <h2>Bienvenue dans l'atelier</h2>
+   <p>Artiste peintre autodidacte rouennaise, Anaïs Gaibazzi associe abstraction et figuration. L'eau, les encres et l'aérosol créent d'abord des motifs organiques et imprévisibles ; puis des visages féminins, des fleurs, des oiseaux et des paysages inspirés de l'Asie en émergent, par des gestes précis.</p>
+   <p>Ses toiles cherchent à offrir une parenthèse sensible, où chacun reste libre de trouver sa propre résonance.</p>
+   <a class="btn ghost" href="#a-propos">Découvrir l'artiste</a>
+  </div>
+ </div></div>
+ <div class="band" style="background:var(--paper)"><div class="wrap">
+  <div class="rowhead"><div><h2>Originaux disponibles</h2><p class="note" style="margin:0">Prix fictifs pour le prototype.</p></div><div class="ctl"><button data-s="origRow" data-d="-1" aria-label="Précédent">‹</button><button data-s="origRow" data-d="1" aria-label="Suivant">›</button><a class="btn ghost" href="#shop">Tout voir</a></div></div>
+  <div class="prow" id="origRow"></div>
+ </div></div>
+ <div class="band quote"><div class="wrap">
+  <blockquote>« La beauté ne se limite pas à ce qui attire le regard : elle peut aussi révéler quelque chose de plus intime. »</blockquote>
+  <cite>Démarche artistique, portfolio 2026</cite>
+ </div></div>
+ <div class="band"><div class="wrap">
+  <h2>Les séries</h2>
+  <p style="max-width:60ch">Chaque œuvre appartient à une série unique : un univers, une émotion, une palette.</p>
+  <div class="series-row" id="homeSeries"></div>
+  <p class="note" style="margin-top:14px">Noms et répartition des séries provisoires, à valider avec l'artiste.</p>
+ </div></div>
+ <div class="band" style="background:var(--paper)"><div class="wrap">
+  <div class="rowhead"><div><h2>Reproductions d'art</h2><p style="margin:0;color:var(--mute)">Formats A4 à A2, encadrement possible.</p></div><div class="ctl"><button data-s="reproRow" data-d="-1" aria-label="Précédent">‹</button><button data-s="reproRow" data-d="1" aria-label="Suivant">›</button></div></div>
+  <div class="prow" id="reproRow"></div>
+ </div></div>
+</section>
+
+<!-- GALERIE -->
+<style>
+.pagehead{background:var(--paper);padding:clamp(50px,7vw,90px) 0 40px;border-bottom:1px solid var(--line)}
+.pagehead p{color:var(--mute);max-width:60ch}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0}
+.filters button{min-height:44px;padding:0 18px;border:1px solid var(--line);background:var(--paper);font:400 14px Jost;cursor:pointer;color:var(--ink)}
+.filters button.on{background:var(--wine);color:#F8F7F5;border-color:var(--wine)}
+.grid{columns:3 280px;column-gap:22px}
+.tile{break-inside:avoid;margin-bottom:28px;text-decoration:none;display:block}
+.tile .im{overflow:hidden;background:#d6d3d3}.tile img{width:100%;transition:transform .7s}
+.tile:hover img{transform:scale(1.04)}
+.tile h3{font-size:22px;margin:12px 0 2px}.tile p{margin:0;font-size:14px;color:var(--mute)}
+.badge{display:inline-block;font-size:12px;padding:2px 9px;background:var(--plum);color:#fff;margin-left:6px;vertical-align:middle}
+</style>
+<section class="view" id="v-galerie">
+ <div class="pagehead"><div class="wrap"><h1>Galerie</h1><p>L'ensemble des œuvres, classées par série. Cliquez sur une œuvre pour voir ses détails, ses dimensions et ses options d'acquisition.</p></div></div>
+ <div class="wrap" style="padding-bottom:80px">
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<!-- OEUVRE -->
+<style>
+.work{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);padding:50px 0 90px;align-items:start}
+.work .im{background:#d6d3d3;padding:clamp(16px,3vw,40px);position:sticky;top:94px}
+.work .im img{margin:auto;box-shadow:0 20px 40px rgba(0,0,0,.25);cursor:zoom-in}
+.crumb{font-size:14px;color:var(--mute);margin-bottom:14px}.crumb a{text-decoration:none}
+dl{display:grid;grid-template-columns:9em 1fr;gap:8px 12px;margin:22px 0;padding:20px 0;border-block:1px solid var(--line)}
+dt{color:var(--mute)}dd{margin:0}
+.opts{display:grid;gap:10px;margin:18px 0}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:56px;padding:10px 16px;border:1px solid var(--line);background:var(--paper);cursor:pointer}
+.opt input{accent-color:var(--wine);width:18px;height:18px}.opt.sel{border-color:var(--wine)}
+.price{font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--wine)}
+.trust{font-size:14px;color:var(--mute);margin-top:18px;display:grid;gap:4px}
+@media(max-width:820px){.work{grid-template-columns:1fr}.work .im{position:static}}
+.zoom{position:fixed;inset:0;background:rgba(10,10,12,.94);z-index:60;display:none;place-items:center;cursor:zoom-out;padding:20px}
+.zoom.on{display:grid}.zoom img{max-height:94vh;width:auto}
+</style>
+<section class="view" id="v-oeuvre"><div class="wrap" id="work"></div></section>
+<section class="view" id="v-achat"><div class="wrap" id="buy"></div></section>
+<div class="zoom" id="zoom"><img alt=""></div>
+
+<!-- SHOP -->
+<style>
+.tabs{display:flex;gap:0;margin:30px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{min-height:48px;padding:0 22px;border:0;border-bottom:2px solid transparent;background:none;font:400 15px Jost;cursor:pointer;color:var(--mute);flex:none}
+.tabs button.on{color:var(--wine);border-color:var(--wine)}
+.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px;padding-bottom:80px}
+.card{background:var(--paper);display:flex;flex-direction:column}
+.card a.im{display:block;aspect-ratio:4/5;overflow:hidden;background:#d6d3d3}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .7s}.card:hover img{transform:scale(1.04)}
+.card .b{padding:18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:23px;margin:0}.card p{margin:0;font-size:14px;color:var(--mute)}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;gap:8px}
+.card .price{font-size:24px}.card .btn{min-height:44px;padding:0 16px;font-size:14px}
+</style>
+<section class="view" id="v-shop">
+ <div class="pagehead"><div class="wrap"><h1>Shop</h1><p>Originaux uniques, accompagnés de leur certificat d'authenticité, et reproductions d'art en éditions accessibles.</p></div></div>
+ <div class="wrap">
+  <div class="tabs" id="tabs"><button data-t="orig" class="on">Originaux</button><button data-t="repro">Reproductions</button></div>
+  <p class="note">Prix fictifs pour le prototype. Seules les œuvres disponibles apparaissent ici ; livraison en France métropolitaine.</p>
+  <div class="shopgrid" id="shopgrid"></div>
+ </div>
+</section>
+
+<!-- A PROPOS -->
+<style>
+.about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,70px);padding:70px 0}
+.about .ph{background:var(--wine);aspect-ratio:4/5;display:grid;place-items:center;color:#e9c9cf;text-align:center;padding:30px;font-family:"Cormorant Garamond",serif;font-size:22px;font-style:italic}
+.about p{max-width:65ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:30px 0}
+.facts div{border-top:1px solid var(--wine);padding-top:12px}
+.facts b{display:block;font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:500;color:var(--wine)}
+.demarche{background:var(--paper)}.demarche p{max-width:65ch}
+.demarche .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center}
+@media(max-width:820px){.about,.demarche .wrap{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-a-propos">
+ <div class="wrap about">
+  <div class="ph">Portrait de l'artiste<br>dans son atelier<br><small style="font-size:14px">photo à fournir</small></div>
+  <div>
+   <h1>Anaïs Gaibazzi</h1>
+   <p>Artiste peintre autodidacte rouennaise née en 1997, Anaïs se passionne pour le dessin dès l'adolescence. Des études scientifiques en biologie nourrissent son regard sur le vivant, des paysages aux formes végétales et animales ; son métier d'ingénieure lui apporte rigueur et sens du projet.</p>
+   <p>Du pastel à l'huile en passant par l'acrylique, elle a longtemps fait du réalisme son fil conducteur. Ses voyages, notamment en Corée du Sud en 2023, la danse modern'jazz et ses expériences de modèle et de maquilleuse ont enrichi sa sensibilité au corps, au portrait et aux symboles d'autres cultures.</p>
+   <p>Expositions collectives en Normandie, premier prix d'un concours artistique national organisé par Cultura en 2021, commandes privées : elle s'engage aujourd'hui dans une démarche de professionnalisation, avec des salons et expositions en Normandie et en région parisienne.</p>
+   <div class="facts">
+    <div><b>1997</b>Naissance, Rouen</div>
+    <div><b>2021</b>1er prix, concours national Cultura</div>
+    <div><b>2023</b>Voyage en Corée du Sud</div>
+   </div>
+  </div>
+ </div>
+ <div class="band demarche" id="demarche"><div class="wrap">
+  <img src="assets/oeuvres/gardienne.jpg" alt="La gardienne de l'aube" style="max-height:640px;margin:auto">
+  <div>
+   <h2>Démarche</h2>
+   <p>Tout commence par la spontanéité : eau, encres et peinture en aérosol s'écoulent sur une toile tantôt lisse comme un pétale, tantôt texturée comme une roche, et créent des motifs organiques imprévisibles.</p>
+   <p>Les éléments figuratifs émergent ensuite par des gestes maîtrisés, sans recouvrir entièrement ces premières traces. Fleurs, animaux et paysages prolongent ou fusionnent avec les figures féminines, comme les attributs d'un état intérieur.</p>
+   <p>Violets, bordeaux et noirs profonds dialoguent avec des bleus, roses et crèmes lumineux, rehaussés de reflets irisés ou métallisés : délicatesse et puissance, ombre et lumière, réunies plutôt qu'opposées.</p>
+  </div>
+ </div></div>
+</section>
+
+<!-- ACTUALITES -->
+<style>
+.news{display:grid;gap:0;padding:40px 0 90px}
+.ev{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:24px;padding:26px 0;border-bottom:1px solid var(--line);align-items:center}
+.ev .dt{font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--wine);line-height:1.1}
+.ev h3{margin:0 0 4px}.ev p{margin:0;color:var(--mute)}
+.tag{font-size:13px;padding:4px 12px;border:1px solid var(--wine);color:var(--wine)}
+.tag.past{border-color:var(--line);color:var(--mute)}
+@media(max-width:700px){.ev{grid-template-columns:1fr;gap:6px}}
+</style>
+<section class="view" id="v-actualites">
+ <div class="pagehead"><div class="wrap"><h1>Actualités</h1><p>Expositions, salons et nouvelles œuvres : retrouvez les prochains rendez-vous pour découvrir les toiles en vrai.</p></div></div>
+ <div class="wrap news">
+  <p class="note">Les deux premiers événements sont des exemples ; les deux derniers viennent du portfolio.</p>
+  <div class="ev"><div class="dt">Mars 2027</div><div><h3>Salon d'art contemporain</h3><p>Rouen · présentation de la série Silences</p></div><span class="tag">À venir</span></div>
+  <div class="ev"><div class="dt">Janv. 2027</div><div><h3>Nouvelle œuvre</h3><p>Une toile grand format rejoint la série Envols</p></div><span class="tag">Nouveauté</span></div>
+  <div class="ev"><div class="dt">2021</div><div><h3>1er prix, concours artistique national Cultura</h3><p>Distinction nationale</p></div><span class="tag past">Prix</span></div>
+  <div class="ev"><div class="dt">Plusieurs années</div><div><h3>Expositions collectives en Normandie</h3><p>Premières présentations publiques de ses œuvres</p></div><span class="tag past">Passé</span></div>
+ </div>
+</section>
+
+<!-- CONTACT -->
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,70px);padding:70px 0 90px}
+form{display:grid;gap:14px;background:var(--paper);padding:clamp(20px,4vw,40px)}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+input,select,textarea{font:16px Jost;padding:12px 14px;border:1px solid var(--line);background:#fff;color:var(--ink);min-height:46px;width:100%}
+textarea{min-height:140px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ok{background:var(--wine);color:#F8F7F5;padding:14px 18px;display:none}
+@media(max-width:820px){.contact,.two{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-contact">
+ <div class="wrap contact">
+  <div>
+   <h1>Contact</h1>
+   <p>Une question sur une œuvre, un projet de commande, une exposition ? Anaïs vous répond personnellement.</p>
+   <p><b style="font-weight:500">Instagram</b><br><a href="https://www.instagram.com/anais.gaibazzi/">@anais.gaibazzi</a></p>
+   <p><b style="font-weight:500">E-mail</b><br>adresse à définir (affichée en clair, en plus du formulaire)</p>
+   <p><b style="font-weight:500">Atelier</b><br>Région de Rouen, Normandie</p>
+  </div>
+  <form id="form">
+   <div class="two"><label>Nom<input id="c-nom" required autocomplete="name"></label><label>E-mail<input id="c-mail" type="email" required autocomplete="email"></label></div>
+   <label>Objet<select id="c-objet"><option>Question sur une œuvre</option><option>Commande sur mesure</option><option>Acheter une œuvre</option><option>Exposition / presse</option><option>Autre</option></select></label>
+   <label>Œuvre concernée (facultatif)<select id="c-oeuvre"><option value="">—</option></select></label>
+   <label>Message<textarea id="c-msg" required></textarea></label>
+   <button class="btn" type="submit">Envoyer le message</button>
+   <div class="ok" id="ok">Prototype : le formulaire n'envoie rien pour l'instant. Il sera relié à une messagerie à l'étape suivante.</div>
+  </form>
+ </div>
+</section>
+</main>
+
+<style>
+footer{background:#1A1A1D;color:#cfc9c9;padding:50px 0 30px;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+footer img{height:54px;width:auto;margin-bottom:12px}footer a{display:block;text-decoration:none;padding:4px 0}footer a:hover{color:#fff}
+footer .end{grid-column:1/-1;border-top:1px solid #333;padding-top:18px;font-size:13px}
+@media(max-width:700px){footer .wrap{grid-template-columns:1fr}}
+</style>
+<footer><div class="wrap">
+ <div><img src="assets/logo/logo-light.png" alt="Anaïs Gaibazzi">Artiste peintre, technique mixte.<br>Œuvres originales et reproductions.</div>
+ <div><a href="#galerie">Galerie</a><a href="#shop">Shop</a><a href="#actualites">Actualités</a><a href="#a-propos">À propos</a><a href="#contact">Contact</a></div>
+ <div><a href="https://www.instagram.com/anais.gaibazzi/">Instagram</a><span>CGV · Mentions légales · Livraison en France métropolitaine</span><span>Artiste-auteur</span></div>
+ <div class="end">© 2026 Anaïs Gaibazzi · Toutes les œuvres sont protégées par le droit d'auteur.</div>
+</div></footer>
+
+<style>
+.drawer{position:fixed;inset:0;z-index:50;pointer-events:none}
+.drawer .sh{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .3s}
+.drawer .pn{position:absolute;right:0;top:0;bottom:0;width:min(420px,100%);background:var(--paper);transform:translateX(100%);transition:transform .35s;display:flex;flex-direction:column}
+.drawer.on{pointer-events:auto}.drawer.on .sh{opacity:1}.drawer.on .pn{transform:none}
+.pn .hd{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.pn .hd button{background:none;border:0;font-size:28px;min-width:44px;min-height:44px;cursor:pointer}
+.items{flex:1;overflow:auto;padding:10px 24px}
+.it{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.it img{width:64px;height:80px;object-fit:cover}.it p{margin:0;font-size:13px;color:var(--mute)}
+.it button{background:none;border:0;color:var(--plum);cursor:pointer;min-height:44px;font:14px Jost}
+.pn .ft{padding:20px 24px;border-top:1px solid var(--line);display:grid;gap:12px}
+.tot{display:flex;justify-content:space-between;font-size:18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#1A1A1D;color:#fff;padding:12px 22px;z-index:70;transition:transform .3s}
+.toast.on{transform:translateX(-50%)}
+</style>
+<div class="drawer" id="drawer"><div class="sh" id="shade"></div><div class="pn">
+ <div class="hd"><h3 style="margin:0">Votre panier</h3><button id="close" aria-label="Fermer">×</button></div>
+ <div class="items" id="items"></div>
+ <div class="ft"><div class="tot"><span>Total</span><b id="tot">0 €</b></div><button class="btn" id="pay" style="justify-content:center">Passer commande</button><p class="note" id="paynote" style="margin:0">Le paiement (Stripe ou autre) sera branché dans la version suivante.</p></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const SERIES=[
+ {id:'eaux',name:'Les eaux',desc:'Cascades, temples et visages en reflets.'},
+ {id:'silences',name:'Silences',desc:'Lys araignées rouges et regards voilés.'},
+ {id:'envols',name:'Envols',desc:'Oiseaux, plumes et aubes lumineuses.'},
+ {id:'empress',name:'Empress',desc:'Figures souveraines et oiseaux de feu.'},
+ {id:'avenir',name:'Série à venir',desc:'Nouvelles œuvres en préparation.'}
+];
+const W=[
+ {id:'eaux-existence',t:"Les eaux d'une existence",y:2026,d:'61 × 50 cm',s:'Toile en lin',img:'assets/oeuvres/eaux.jpg',se:'eaux',p:1400,txt:"Un visage se dissout dans une cascade bordée de cerisiers et de pavillons : la mémoire d'un voyage, l'eau comme fil d'une vie."},
+ {id:'etreinte-silence',t:"L'étreinte du silence",y:2026,d:'65 × 54 cm',s:'Toile en lin',img:'assets/oeuvres/etreinte.jpg',se:'silences',p:1600,txt:"Des lys araignées rouges enlacent une figure aux cheveux d'écume, entre douceur et emprise."},
+ {id:'higanbana',t:'Higanbana',y:2025,d:'100 × 81 cm',s:'Toile en coton',img:'assets/oeuvres/higanbana.jpg',se:'silences',p:2600,txt:"La fleur des passages, le higanbana, voile un regard et fait éclore une atmosphère pourpre et mystérieuse."},
+ {id:'envol-ivoire',t:"L'envol ivoire",y:2026,d:'65 × 54 cm',s:'Toile en lin',img:'assets/oeuvres/envol.jpg',se:'envols',p:1600,txt:"Un cygne et une femme se répondent dans un tourbillon d'eau sombre et de plumes claires."},
+ {id:'gardienne-aube',t:"La gardienne de l'aube",y:2026,d:'41 × 33 cm',s:'Toile en lin',img:'assets/oeuvres/gardienne.jpg',se:'envols',p:950,sold:true,txt:"Une chouette effraie veille sur un visage baigné de violets et d'iris, à l'heure où la nuit se retire."},
+ {id:'empress-yourself',t:'Empress yourself',y:2026,d:'80 × 80 cm',s:'Toile en coton',img:'assets/oeuvres/empress.jpg',se:'empress',p:2200,txt:"Un oiseau de feu se déploie autour d'une figure souveraine, entre pivoines et plumes de paon."}
+];
+const REPRO=[{f:'A4 · 21 × 29,7 cm',p:45},{f:'A3 · 29,7 × 42 cm',p:75},{f:'A2 · 42 × 59,4 cm',p:120}],FRAME=60;
+const $=s=>document.querySelector(s),eur=n=>n.toLocaleString('fr-FR')+' €',ser=id=>SERIES.find(s=>s.id===id);
+let cart=[];try{cart=JSON.parse(localStorage.getItem('ag-cart')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('ag-cart',JSON.stringify(cart))}catch(e){}};
+
+$('#homeSeries').innerHTML=SERIES.map(s=>{const w=W.find(x=>x.se===s.id);return `<a class="scard" href="#galerie" data-f="${s.id}">${w?`<img src="${w.img}" alt="">`:''}<span>${s.name}<small>${s.desc}</small></span></a>`}).join('');
+
+let filt='all';
+function renderGal(){
+ $('#filters').innerHTML=[{id:'all',name:'Toutes'},...SERIES].map(s=>`<button data-f="${s.id}" class="${filt===s.id?'on':''}">${s.name}</button>`).join('');
+ const list=W.filter(w=>filt==='all'||w.se===filt);
+ $('#grid').innerHTML=list.length?list.map(w=>`<a class="tile" href="#oeuvre-${w.id}"><div class="im"><img src="${w.img}" alt="${w.t}" loading="lazy"></div><h3>${w.t}${w.sold?'<span class="badge">Vendue</span>':''}</h3><p>${ser(w.se).name} · ${w.y} · ${w.d}</p>${w.sold?'':'<p style="color:var(--wine)">Disponible</p>'}</a>`).join(''):'<p>Les œuvres de cette série arrivent bientôt.</p>';
+}
+$('#filters').onclick=e=>{const b=e.target.closest('button');if(b){filt=b.dataset.f;renderGal()}};
+
+function renderWork(id){
+ const w=W.find(x=>x.id===id);if(!w){location.hash='galerie';return}
+ $('#work').innerHTML=`<div class="work"><div class="im"><img src="${w.img}" alt="${w.t}" class="zm"></div><div>
+ <div class="crumb"><a href="#galerie">Galerie</a> / ${ser(w.se).name}</div>
+ <h1>${w.t}</h1><p>${w.txt}</p>
+ <dl><dt>Série</dt><dd>${ser(w.se).name}</dd><dt>Année</dt><dd>${w.y}</dd><dt>Dimensions</dt><dd>${w.d}</dd><dt>Technique</dt><dd>Technique mixte</dd><dt>Support</dt><dd>${w.s}</dd><dt>Statut</dt><dd>${w.sold?'Collection privée':'Disponible'}</dd></dl>
+ ${w.sold?'<p>Cette œuvre a rejoint une collection privée. Pour une création dans le même esprit, <a href="#contact">contactez l\'artiste</a>.</p>':`<a class="btn" href="#achat-${w.id}">Acquérir cette œuvre</a>`}
+ <p class="note">Texte de présentation fictif.</p></div></div>
+ <div class="rowhead"><h2>Dans la même série et au-delà</h2><div class="ctl"><button data-s="relRow" data-d="-1" aria-label="Précédent">‹</button><button data-s="relRow" data-d="1" aria-label="Suivant">›</button></div></div>
+ <div class="prow" id="relRow" style="margin-bottom:80px">${W.filter(x=>x.id!==w.id).sort((a,b)=>(b.se===w.se)-(a.se===w.se)).map(x=>`<div class="card"><a class="im" href="#oeuvre-${x.id}"><img src="${x.img}" alt="${x.t}" loading="lazy"></a><div class="b"><h3>${x.t}</h3><p>${ser(x.se).name} · ${x.d}</p></div></div>`).join('')}</div>`;
+}
+function renderBuy(id){
+ const w=W.find(x=>x.id===id);if(!w||w.sold){location.hash='shop';return}
+ const opts=[{k:'orig',l:'Original, pièce unique',p:w.p,o:1},...REPRO.map((r,i)=>({k:'r'+i,l:'Reproduction '+r.f,p:r.p}))];
+ $('#buy').innerHTML=`<div class="work"><div class="im"><img src="${w.img}" alt="${w.t}" class="zm"></div><div>
+ <div class="crumb"><a href="#shop">Shop</a> / ${w.t}</div>
+ <h1>${w.t}</h1><p style="color:var(--mute)">${ser(w.se).name} · ${w.y} · ${w.d} · technique mixte sur ${w.s.toLowerCase()} · <a href="#oeuvre-${w.id}">voir la fiche</a></p>
+ <div class="opts" id="opts">${opts.map((o,i)=>`<label class="opt ${i?'':'sel'}"><span><input type="radio" name="o" value="${o.k}" ${i?'':'checked'}> ${o.l}</span><b>${eur(o.p)}</b></label>`).join('')}</div>
+ <label class="opt" id="frw" style="display:none"><span><input type="checkbox" id="fr"> Ajouter un encadrement</span><b>+ ${eur(FRAME)}</b></label>
+ <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:16px"><span class="price" id="bp"></span><button class="btn" id="add">Ajouter au panier</button></div>
+ <div class="trust"><span>Original livré avec certificat d'authenticité signé</span><span>Livraison en France métropolitaine, emballage sécurisé</span><span>Expédié par l'artiste</span><span>Une question ? <a href="#contact">Contactez l'artiste</a></span></div>
+ <p class="note">Prix et prix d'encadrement fictifs.</p></div></div>`;
+ const upd=()=>{const k=document.querySelector('[name=o]:checked').value,o=opts.find(x=>x.k===k);
+  document.querySelectorAll('#opts .opt').forEach(l=>l.classList.toggle('sel',l.querySelector('input').checked));
+  $('#frw').style.display=o.o?'none':'flex';if(o.o)$('#fr').checked=false;
+  $('#bp').textContent=eur(o.p+($('#fr').checked?FRAME:0));return o};
+ $('#opts').onchange=$('#fr').onchange=upd;upd();
+ $('#add').onclick=()=>{const o=upd(),f=$('#fr').checked;add(w.id,o.l+(f?', encadrée':''),o.p+(f?FRAME:0),!!o.o)};
+}
+document.addEventListener('click',e=>{const i=e.target.closest('.zm');if(i){$('#zoom img').src=i.src;$('#zoom').classList.add('on')}});
+$('#zoom').onclick=()=>$('#zoom').classList.remove('on');
+
+let tab='orig';
+function renderShop(){
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+ const list=W.filter(w=>!w.sold);
+ $('#shopgrid').innerHTML=list.map(w=>`<div class="card"><a class="im" href="#achat-${w.id}"><img src="${w.img}" alt="${w.t}" loading="lazy"></a><div class="b"><h3>${w.t}</h3><p>${tab==='orig'?w.d+' · original':'Tirage d\'art, A4 à A2, encadrement possible'}</p><div class="row"><span class="price">${tab==='orig'?eur(w.p):'dès '+eur(REPRO[0].p)}</span>${tab==='orig'?`<button class="btn" data-a="${w.id}">Ajouter</button>`:`<a class="btn ghost" href="#achat-${w.id}">Choisir</a>`}</div></div></div>`).join('');
+}
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;renderShop()}};
+$('#shopgrid').onclick=e=>{const b=e.target.closest('[data-a]');if(b){const w=W.find(x=>x.id===b.dataset.a);add(w.id,'Original, pièce unique',w.p,true)}};
+
+function add(id,l,p,uniq){
+ if(uniq&&cart.some(c=>c.id===id&&c.u)){toast('Cet original est déjà dans votre panier');return}
+ cart.push({id,l,p,u:uniq});save();renderCart();toast('Ajouté au panier');openCart(true);
+}
+function renderCart(){
+ $('#cartN').textContent=cart.length;
+ $('#items').innerHTML=cart.length?cart.map((c,i)=>{const w=W.find(x=>x.id===c.id);return `<div class="it"><img src="${w.img}" alt=""><div><b style="font-weight:500">${w.t}</b><p>${c.l}</p><p>${eur(c.p)}</p></div><button data-r="${i}">Retirer</button></div>`}).join(''):'<p style="padding:20px 0">Votre panier est vide.</p>';
+ $('#tot').textContent=eur(cart.reduce((a,c)=>a+c.p,0));
+}
+$('#items').onclick=e=>{const b=e.target.closest('[data-r]');if(b){cart.splice(+b.dataset.r,1);save();renderCart()}};
+const openCart=o=>$('#drawer').classList.toggle('on',o);
+$('#cartBtn').onclick=()=>openCart(true);$('#close').onclick=$('#shade').onclick=()=>openCart(false);
+$('#pay').onclick=()=>{$('#paynote').textContent=cart.length?'Prototype : ici s\'ouvrira le paiement sécurisé (adresse, livraison, carte).':'Ajoutez une œuvre pour commander.'};
+let tt;function toast(m){$('#toast').textContent=m;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),2000)}
+
+$('#c-oeuvre').innerHTML+=W.map(w=>`<option>${w.t}</option>`).join('');
+$('#form').onsubmit=e=>{e.preventDefault();$('#ok').style.display='block'};
+$('#burger').onclick=()=>$('#nav').classList.toggle('open');
+
+
+$('#ddSeries').innerHTML=SERIES.map(x=>`<a href="#galerie" data-f="${x.id}">${x.name}</a>`).join('');
+const card=(w,repro)=>`<div class="card"><a class="im" href="#${w.sold?'oeuvre':'achat'}-${w.id}"><img src="${w.img}" alt="${w.t}" loading="lazy"></a><div class="b"><h3>${w.t}</h3><p>${repro?'Tirage d\'art, A4 à A2':w.d+' · original'}</p><div class="row"><span class="price">${repro?'dès '+eur(REPRO[0].p):eur(w.p)}</span><a class="btn ghost" href="#achat-${w.id}">Voir</a></div></div></div>`;
+$('#origRow').innerHTML=W.filter(w=>!w.sold).map(w=>card(w)).join('');
+$('#reproRow').innerHTML=W.filter(w=>!w.sold).map(w=>card(w,1)).join('');
+const HERO=W.map(w=>`<div class="slide"><div class="pic"><img src="${w.img}" alt="${w.t}"></div><div><div class="kick">${ser(w.se).name} · ${w.y}</div><h1>${w.t}</h1><p>${w.txt}</p><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn" href="#oeuvre-${w.id}">Découvrir l'œuvre</a>${w.sold?'':`<a class="btn ghost" href="#achat-${w.id}">Acquérir</a>`}</div></div></div>`);
+const ht=$('#heroTrack');ht.innerHTML=HERO.join('');
+$('#heroDots').innerHTML=W.map((w,i)=>`<button aria-label="${w.t}" data-i="${i}"></button>`).join('');
+const cur=()=>Math.round(ht.scrollLeft/ht.clientWidth),go=i=>{const n=W.length;ht.scrollTo({left:((i+n)%n)*ht.clientWidth,behavior:'smooth'})};
+const dots=()=>document.querySelectorAll('#heroDots button').forEach((b,i)=>b.classList.toggle('on',i===cur()));
+ht.addEventListener('scroll',()=>requestAnimationFrame(dots));dots();
+$('#hp').onclick=()=>{go(cur()-1);pause=1};$('#hn').onclick=()=>{go(cur()+1);pause=1};
+$('#heroDots').onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.i);pause=1}};
+let pause=matchMedia('(prefers-reduced-motion:reduce)').matches?1:0;ht.addEventListener('pointerdown',()=>pause=1);
+setInterval(()=>{if(!pause&&$('#v-accueil').classList.contains('on'))go(cur()+1)},6000);
+document.addEventListener('keydown',e=>{if($('#v-accueil').classList.contains('on')&&/Arrow(Left|Right)/.test(e.key)&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){go(cur()+(e.key==='ArrowRight'?1:-1));pause=1}});
+document.addEventListener('click',e=>{
+ const s=e.target.closest('[data-s]');if(s){const r=$('#'+s.dataset.s);r.scrollBy({left:+s.dataset.d*r.clientWidth*.8,behavior:'smooth'})}
+ const f=e.target.closest('[data-f]');if(f){filt=f.dataset.f;setTimeout(renderGal)}
+ const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;setTimeout(renderShop)}
+ const g=e.target.closest('[data-go]');if(g)setTimeout(()=>document.getElementById(g.dataset.go).scrollIntoView(),50);
+});
+function route(){
+ let h=location.hash.slice(1)||'accueil',v=h.startsWith('oeuvre-')?'oeuvre':h.startsWith('achat-')?'achat':h;
+ if(!document.getElementById('v-'+v)){v='accueil';h='accueil'}
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ document.querySelectorAll('#nav .it>a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+(v==='oeuvre'?'galerie':v==='achat'?'shop':v)));
+ if(v==='galerie')renderGal();if(v==='oeuvre')renderWork(h.slice(7));if(v==='shop')renderShop();if(v==='achat')renderBuy(h.slice(6));
+ $('#nav').classList.remove('open');scrollTo(0,0);if(v==='accueil')dots();
+}
+addEventListener('hashchange',route);renderCart();route();
+}
+</script>
+</body>
+</html>
